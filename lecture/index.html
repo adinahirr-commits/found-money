@@ -43,6 +43,7 @@ p{margin:0}
 
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px;padding:18px 22px;border-radius:18px;background:var(--pink);color:#fff;box-shadow:0 10px 30px rgba(255,95,162,.35);transition:transform .15s}
 .cta:hover{transform:translateY(-2px)} .cta:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.cta.yl{background:var(--sun);color:var(--ink);box-shadow:0 10px 30px rgba(255,194,75,.35)}
 .cta.wa{background:var(--wa);color:#08331a;box-shadow:0 10px 30px rgba(37,211,102,.3)}
 .cta.dk{background:var(--night);color:var(--cream);box-shadow:none}
 .cta.ghost{background:transparent;border:2px solid var(--pink2);color:var(--cream);box-shadow:none}
@@ -143,7 +144,7 @@ p{margin:0}
    <label>מייל<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
    <label>טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
    <p class="err" id="regErr" hidden></p>
-   <button class="cta" type="submit" id="regBtn">לשריון המקום שלי בהרצאה</button>
+   <button class="cta yl" type="submit" id="regBtn">לשריון המקום שלי בהרצאה</button>
    <p class="fine">בהרשמה את מצטרפת לרשימת הדיוור של אמא משקיעה, ואפשר להסיר את עצמך בכל רגע. ההקלטה תישלח אחרי ההרצאה רק למי שנרשמה.</p>
   </form>
   <div class="reg done" id="regDone" hidden>
