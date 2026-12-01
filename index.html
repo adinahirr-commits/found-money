@@ -193,6 +193,18 @@ button{font-family:var(--f);cursor:pointer}
   .total{font-size:46px}
 }
 </style>
+<style>
+/* ליווי מודגש: רק למי שהגיעה מההרצאה (utm_source=lec0212) */
+.lec-only{display:none!important}
+html.from-lec .lec-only{display:flex!important}
+html.from-lec body{padding-bottom:96px}
+.lec-card{border:4px solid #FFC24B}
+.lec-card .cta{background:#17142E;color:#fff;font-size:21px;padding:19px 26px;width:100%;text-align:center}
+#lecbar{position:fixed;bottom:0;right:0;left:0;z-index:58;background:#17142E;border-top:3px solid #FFC24B;padding:11px 14px 11px 72px;gap:12px;align-items:center;justify-content:center}
+#lecbar b{color:#fff;font-size:15px;line-height:1.25;font-weight:800}
+#lecbar a{flex:none;background:#FFC24B;color:#17142E;font-weight:900;text-decoration:none;border-radius:14px;padding:13px 16px;font-size:16px}
+</style>
+<script>if(/[?&]utm_source=lec0212(&|$)/.test(location.search))document.documentElement.classList.add('from-lec')</script>
 </head>
 <body>
 <div id="sticky" role="status" aria-live="polite">חסכת עד עכשיו <b id="sticky-n">0 ₪</b> בחודש <a href="#sum">לסיכום</a></div>
@@ -235,6 +247,15 @@ button{font-family:var(--f);cursor:pointer}
     <div class="pstep"><span class="c">🎉</span><span>רושמת כמה חסכת<small>המונה סופר, ובסוף רואים למה זה שווה</small></span></div>
   </div>
 </section>
+
+<!-- ליווי מודגש: הרצאה 2.12 -->
+<section class="scr sunbg center lec-only lec-card">
+  <span class="tag" style="background:rgba(23,20,46,.14)">💛 הליווי של אמא משקיעה</span>
+  <h2 class="mid">רוצה לעשות את זה<br>יחד איתנו?</h2>
+  <p class="lead">בליווי של אמא משקיעה עוברות יחד על כל הכסף של המשפחה, ובונות לו תוכנית.<br><b>שיחה קצרה עם דפני תבדוק אם זה מתאים לך עכשיו.</b></p>
+  <a class="cta" href="https://calendly.com/daphneweiss1997/30min?utm_source=lecture&amp;utm_medium=guide&amp;utm_campaign=lec0212&amp;utm_content=top">לשריין שיחה עם דפני »</a>
+</section>
+
 
 <!-- 3 · הבדיקה -->
 <section class="scr dark" id="scan">
@@ -691,5 +712,6 @@ button{font-family:var(--f);cursor:pointer}
 })();
 </script>
 <!--TRACKING2-END-->
+<div id="lecbar" class="lec-only"><b>הליווי של אמא משקיעה</b><a href="https://calendly.com/daphneweiss1997/30min?utm_source=lecture&amp;utm_medium=guide&amp;utm_campaign=lec0212&amp;utm_content=bar">לשיחה עם דפני »</a></div>
 </body>
 </html>
