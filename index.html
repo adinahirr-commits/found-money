@@ -218,7 +218,9 @@ button{font-family:var(--f);cursor:pointer}
 .dform{display:flex;flex-direction:column;gap:12px;width:100%;text-align:right}
 .dform label span{display:block;font-weight:800;font-size:15px;margin-bottom:5px}
 .dform input[type=text],.dform input[type=tel],.dform input[type=email]{width:100%;font-family:var(--f);font-size:17px;padding:13px 14px;border:2px solid #F3C8DA;border-radius:14px;background:#fff;color:#17142E}
-.dform input:focus{outline:none;border-color:#FF5FA2}
+.dform textarea{width:100%;font-family:var(--f);font-size:16px;padding:12px 14px;border:2px solid #F3C8DA;border-radius:14px;background:#fff;color:#17142E;resize:vertical;line-height:1.5}
+.dform small.opt{display:block;font-weight:400;font-size:13.5px;opacity:.75;margin-top:2px}
+.dform input:focus,.dform textarea:focus{outline:none;border-color:#FF5FA2}
 .dform .sit{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .dform legend{font-weight:800;font-size:15px;margin-bottom:6px}
 .dform legend small{font-weight:400;opacity:.7}
@@ -605,12 +607,7 @@ html.from-lec body{padding-bottom:96px}
       <label><span>השם שלך</span><input type="text" id="d-name" autocomplete="name" maxlength="80" placeholder="שם מלא" required></label>
       <label><span>הטלפון שלך</span><input type="tel" id="d-phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" required></label>
       <label><span>המייל שלך</span><input type="email" id="d-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@gmail.com" dir="ltr" required></label>
-      <fieldset class="sit"><legend>מה הכי מדויק לגבייך היום? <small>לא חובה</small></legend>
-        <label class="chip2"><input type="radio" name="d-sit" value="יש לי כסף שיושב ואני לא יודעת מה לעשות איתו"><span>יש לי כסף שיושב ואני לא יודעת מה לעשות איתו</span></label>
-        <label class="chip2"><input type="radio" name="d-sit" value="חוסכת לילדים ולא בטוחה שזה נכון"><span>חוסכת לילדים ולא בטוחה שזה נכון</span></label>
-        <label class="chip2"><input type="radio" name="d-sit" value="מרוויחים יפה ובסוף החודש לא נשאר"><span>מרוויחים יפה ובסוף החודש לא נשאר</span></label>
-        <label class="chip2"><input type="radio" name="d-sit" value="מתחילה מאפס"><span>מתחילה מאפס</span></label>
-      </fieldset>
+      <label><span>כדי שהשיחה תהיה ממוקדת עבורך, ספרי לי:<br>מה המצב שלך היום עם הכסף, ומה היית רוצה שיהיה אחרת? <small class="opt">לא חובה</small></span><textarea id="d-q1" rows="3" maxlength="400" placeholder="למשל: יש לנו כסף בעו״ש ואני לא יודעת מה לעשות איתו, ורוצה שלילדים תהיה התחלה טובה"></textarea></label>
       <input type="text" class="hp" id="d-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="cta dbtn" id="dBtn">לבחירת מועד לשיחה עם דפני »</button>
       <p class="derr" id="dErr" role="alert" hidden></p>
@@ -819,12 +816,12 @@ html.from-lec body{padding-bottom:96px}
     if(name.length<2)return fail('איך קוראים לך? שם מלא בבקשה.',document.getElementById('d-name'));
     if(!/^0\d{8,9}$/.test(phone))return fail('הטלפון לא נראה תקין. 10 ספרות, למשל 050-0000000.',document.getElementById('d-phone'));
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email))return fail('המייל לא נראה תקין. למשל name@gmail.com',document.getElementById('d-email'));
-    var sit=form.querySelector('input[name="d-sit"]:checked');
+    var q1=(document.getElementById('d-q1').value||'').trim().slice(0,400);
     var o={first:name.split(' ')[0],name:name,phone:phone,email:email};
     try{localStorage.setItem('mi_contact',JSON.stringify({name:name,phone:phone,email:email}));}catch(x){}
     if(document.getElementById('d-hp').value){showCal(o);return;}
     btn.disabled=true;var old=btn.textContent;btn.textContent='רגע, שומרת לך מקום...';
-    var payload=Object.assign({name:name,phone:phone,email:email,q2:sit?sit.value:'',source:SRC,page:'guide-found'},utm);
+    var payload=Object.assign({name:name,phone:phone,email:email,q1:q1,source:SRC,page:'guide-found'},utm);
     var fin=false;
     function finish(res){if(fin)return;fin=true;o.fid=(res&&res.fid)||'';store(o);btn.disabled=false;btn.textContent=old;
       try{if(window.fbq)fbq('track','Lead',{content_name:'guide-found-dafni'});}catch(e){}
