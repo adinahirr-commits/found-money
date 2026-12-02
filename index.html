@@ -859,7 +859,8 @@ window.miPrep=function(el,o){
     try{if(window.fbq)fbq('track','Schedule',{content_name:'guide-found-dafni'});}catch(x){}
     showDone(o);
   });
-  var prev=load();if(prev&&prev.first){if(prev.booked)showDone(prev,true);else showCal(prev,true);}
+  if(location.hash==='#prep-preview'){showDone({first:'(תצוגה מקדימה)',phone:''},true);setTimeout(function(){try{document.getElementById('dafni').scrollIntoView();}catch(e){}},300);}
+  else (function(){var prev=load();if(prev&&prev.first){if(prev.booked)showDone(prev,true);else showCal(prev,true);}})();
   try{var sv=JSON.parse(localStorage.getItem('mi_contact')||'{}')||{};[['name','d-name'],['phone','d-phone'],['email','d-email']].forEach(function(f){var el=document.getElementById(f[1]);if(el&&!el.value&&sv[f[0]])el.value=String(sv[f[0]]).slice(0,120);});}catch(e){}
   function fail(m,el){err.textContent=m;err.hidden=false;if(el)try{el.focus();}catch(e){}}
   form.addEventListener('submit',function(ev){
